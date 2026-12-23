@@ -1,6 +1,7 @@
 #!/bin/bash
-# The sources are built in a new temporary folder, which is deleted after each step
+# The sources are built in a new temporary folder. Only this user can open it, and it stays until the script ends
 BUILD_ROOT=$(mktemp -d) || exit 1
+trap 'cd / && rm -rf "$BUILD_ROOT"' EXIT
 
 if [ "$(uname)" == "Darwin" ]; then
     EXTN=dylib
@@ -18,8 +19,8 @@ fi
 test -f ${CONDA_PREFIX}/lib/libGEM2MT.$EXTN || {
 
         # Building GEMS3k library
-        mkdir -p "$BUILD_ROOT" && \
-        cd "$BUILD_ROOT" && \
+        mkdir -p "$BUILD_ROOT/src" && \
+        cd "$BUILD_ROOT/src" && \
         git clone https://github.com/sdmytrievs/GEMS3K.git -b change_gem2mt && \
         cd GEMS3K && \
         mkdir -p build && \
@@ -30,6 +31,6 @@ test -f ${CONDA_PREFIX}/lib/libGEM2MT.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf "$BUILD_ROOT"
+        rm -rf "$BUILD_ROOT/src"
 }
 
