@@ -10,9 +10,10 @@ if(XGEM2MT_BUILD_PYTHON)
     endif()
 endif()
 
-# Find Eigen library and include its directory
-#find_package(Eigen3 3.3.7 REQUIRED)
-#message(STATUS "Found Eigen3 v${Eigen3_VERSION}: ${Eigen3_INCLUDE_DIRS}")
+# Find the Eigen library (version 3.4 or 5). GEMS3K must use the same Eigen.
+find_package(Eigen3 CONFIG REQUIRED)
+get_target_property(XGEM2MT_EIGEN_INCLUDE_DIRS Eigen3::Eigen INTERFACE_INCLUDE_DIRECTORIES)
+message(STATUS "Found Eigen3 v${Eigen3_VERSION}: ${XGEM2MT_EIGEN_INCLUDE_DIRS}")
 
 if(USE_SPDLOG_PRECOMPILED MATCHES ON)
  if(NOT TARGET spdlog::spdlog)

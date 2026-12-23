@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.16...4.2)
 
 # Set the name of the project
-project(xGEM2MT VERSION 1.0.5 LANGUAGES CXX)
+project(xGEM2MT VERSION 1.0.6 LANGUAGES CXX)
 
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -26,10 +26,10 @@ include(CCache)
 include(CondaAware)
 
 # Set the version of the project
-set(XGEM2MT_VERSION_MAJOR "1")
-set(XGEM2MT_VERSION_MINOR "0")
-set(XGEM2MT_VERSION_MICRO "4")
-set(XGEM2MT_VERSION "${XGEM2MT_VERSION_MAJOR}.${XGEM2MT_VERSION_MINOR}.${XGEM2MT_VERSION_MICRO}")
+set(XGEM2MT_VERSION_MAJOR "${PROJECT_VERSION_MAJOR}")
+set(XGEM2MT_VERSION_MINOR "${PROJECT_VERSION_MINOR}")
+set(XGEM2MT_VERSION_MICRO "${PROJECT_VERSION_PATCH}")
+set(XGEM2MT_VERSION "${PROJECT_VERSION}")
 
 # Set the output directories of the built libraries and binaries
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
@@ -121,11 +121,10 @@ set(XGEM2MT_TESTS_DIR  ${CMAKE_SOURCE_DIR}/tests)
 
 # Set the include directories
 include_directories(${CMAKE_SOURCE_DIR})
-#include_directories(${EIGEN3_INCLUDE_DIR})
-include_directories("/usr/local/include/eigen3")
 
 # Find all dependencies
 include(xGEM2MTFindDeps)
+include_directories(${XGEM2MT_EIGEN_INCLUDE_DIRS})
 
 # Build the C++ library and the Python bindings
 add_subdirectory(xGEM2MT)
