@@ -490,10 +490,15 @@ void TGEM2MT::MassTransAdvecStep( bool CompMode )
         // Its amounts are kept for this step (otherwise every element would be set to the minimum amount).
         {
             const double water = node1_xDC( ii, CH->nDCinPH[0]-1 );
-            if( !( water > 1e-6 ) )
+            // the limit follows the size of the node, so that a small node with water is transported
+            double total = 0.;
+            for( ic = 0; ic < CH->nICb-1; ic++ )
+                total += node1_bIC( ii, ic );
+            if( !( water > 1e-9*total ) )
             {
                 if( dry_nodes.insert( ii ).second )   // one warning per node and run
-                    gems_logger->warn( "Transport, node {} step {}: the node has no water ({:g} mol); it keeps its amounts for this step",
+                    gems_logger->warn( "Transport, node {} step {}: the node has no water ({:g} mol); it keeps its amounts for this step. "
+                                       "The mass balance with its neighbour nodes is not exact while the node is dry",
                                        ii, mtp->ct, water );
                 else
                     gems_logger->debug( "Transport, node {} step {}: no water ({:g} mol), amounts kept", ii, mtp->ct, water );

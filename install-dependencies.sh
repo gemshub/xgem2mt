@@ -48,6 +48,26 @@ test -d /usr/local/include/spdlog || {
 }
 
 
+# Eigen3 math library (added for building and installing xGEMS)
+# if its CMake package is not installed in /usr/local/share/eigen3)
+test -f /usr/local/share/eigen3/cmake/Eigen3Config.cmake || {
+
+        # Building eigen library
+        mkdir -p ~/code && \
+                cd ~/code && \
+                git clone https://gitlab.com/libeigen/eigen.git -b 3.4.0 && \
+                cd eigen && \
+                mkdir -p build && \
+                cd build && \
+                cmake .. && \
+                make && \
+                sudo make install
+
+        # Removing generated build files
+        cd ~ && \
+                 rm -rf ~/code
+}
+
 if [ "$USING_THERMOFUN_MODE" == "NO_THERMOFUN" ];
   then
     echo "Using without ThermoFun calculations"
@@ -91,26 +111,6 @@ test -f /usr/local/include/nlohmann/json.hpp || {
         # Removing generated build files
         cd ~ && \
         rm -rf ~/code
-}
-
-# Eigen3 math library (added for building and installing xGEMS)
-# if its CMake package is not installed in /usr/local/share/eigen3)
-test -f /usr/local/share/eigen3/cmake/Eigen3Config.cmake || {
-
-        # Building eigen library
-        mkdir -p ~/code && \
-                cd ~/code && \
-                git clone https://gitlab.com/libeigen/eigen.git -b 3.4.0 && \
-                cd eigen && \
-                mkdir -p build && \
-                cd build && \
-                cmake .. && \
-                make && \
-                sudo make install
-
-        # Removing generated build files
-        cd ~ && \
-                 rm -rf ~/code
 }
 
 #Pybind11
