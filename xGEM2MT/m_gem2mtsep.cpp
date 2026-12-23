@@ -83,6 +83,7 @@ void TGEM2MT::RecCalc()
 
         gem_failures = GemFailures();
         gem_failures.ran = true;
+        dry_nodes.clear();
         last_converged.assign(static_cast<size_t>(mtp->nC), NodeResult());
         mass_balance_tolerance = -1.;
 

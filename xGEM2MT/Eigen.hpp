@@ -24,7 +24,12 @@
 
 // Eigen includes
 #include <cassert> // Eigen 5 no longer includes this itself
+// The Eigen that CMake found comes first; the second form is for a build with only the prefix folder
+#if __has_include(<Eigen/Core>)
+#include <Eigen/Core>
+#else
 #include <eigen3/Eigen/Core>
+#endif
 
 // Eigen 5 keeps `all` in Eigen::placeholders; Eigen 3.4 has it in Eigen directly
 #if EIGEN_MAJOR_VERSION >= 5

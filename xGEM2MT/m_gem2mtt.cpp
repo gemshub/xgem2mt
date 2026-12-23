@@ -492,8 +492,7 @@ void TGEM2MT::MassTransAdvecStep( bool CompMode )
             const double water = node1_xDC( ii, CH->nDCinPH[0]-1 );
             if( !( water > 1e-6 ) )
             {
-                static std::set<std::pair<const void*, long int>> warned;   // one warning per node and run
-                if( warned.insert( { this, ii } ).second )
+                if( dry_nodes.insert( ii ).second )   // one warning per node and run
                     gems_logger->warn( "Transport, node {} step {}: the node has no water ({:g} mol); it keeps its amounts for this step",
                                        ii, mtp->ct, water );
                 else

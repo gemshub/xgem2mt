@@ -94,8 +94,8 @@ test -f /usr/local/include/nlohmann/json.hpp || {
 }
 
 # Eigen3 math library (added for building and installing xGEMS)
-# if not installed in /usr/local/include/eigen3)
-test -d /usr/local/include/eigen3/Eigen || {
+# if its CMake package is not installed in /usr/local/share/eigen3)
+test -f /usr/local/share/eigen3/cmake/Eigen3Config.cmake || {
 
         # Building eigen library
         mkdir -p ~/code && \
@@ -104,7 +104,7 @@ test -d /usr/local/include/eigen3/Eigen || {
                 cd eigen && \
                 mkdir -p build && \
                 cd build && \
-                cmake .. \
+                cmake .. && \
                 make && \
                 sudo make install
 
