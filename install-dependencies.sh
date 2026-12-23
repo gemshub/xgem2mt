@@ -18,6 +18,8 @@ fi
 threads=4
 git status
 USING_THERMOFUN_MODE=$1
+# The sources are built in a new temporary folder, which is deleted after each step
+BUILD_ROOT=$(mktemp -d) || exit 1
 BRANCH_TFUN=master
 BRANCH_GEMS3K=master
 BuildType=Release
@@ -36,15 +38,15 @@ BuildType=Release
 test -d /usr/local/include/spdlog || {
 
         # Building spdlog library
-        mkdir -p ~/code && \
-                cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+                cd "$BUILD_ROOT" && \
                 git clone https://github.com/gabime/spdlog -b v1.11.0  && \
                 cd spdlog/include && \
                 sudo cp -r spdlog /usr/local/include
 
         # Removing generated build files
         cd ~ && \
-                 rm -rf ~/code
+                 rm -rf "$BUILD_ROOT"
 }
 
 
@@ -53,8 +55,8 @@ test -d /usr/local/include/spdlog || {
 test -f /usr/local/share/eigen3/cmake/Eigen3Config.cmake || {
 
         # Building eigen library
-        mkdir -p ~/code && \
-                cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+                cd "$BUILD_ROOT" && \
                 git clone https://gitlab.com/libeigen/eigen.git -b 3.4.0 && \
                 cd eigen && \
                 mkdir -p build && \
@@ -65,7 +67,7 @@ test -f /usr/local/share/eigen3/cmake/Eigen3Config.cmake || {
 
         # Removing generated build files
         cd ~ && \
-                 rm -rf ~/code
+                 rm -rf "$BUILD_ROOT"
 }
 
 if [ "$USING_THERMOFUN_MODE" == "NO_THERMOFUN" ];
@@ -77,8 +79,8 @@ if [ "$USING_THERMOFUN_MODE" == "NO_THERMOFUN" ];
 test -f /usr/local/lib/libGEMS3K.$EXTN || {
 
         # Building GEMS3k library
-        mkdir -p ~/code && \
-        cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+        cd "$BUILD_ROOT" && \
         git clone https://github.com/gemshub/GEMS3K.git -b $BRANCH_GEMS3K && \
         cd GEMS3K && \
         mkdir -p build && \
@@ -89,7 +91,7 @@ test -f /usr/local/lib/libGEMS3K.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf ~/code
+        rm -rf "$BUILD_ROOT"
 }
 
   else
@@ -98,8 +100,8 @@ test -f /usr/local/lib/libGEMS3K.$EXTN || {
 test -f /usr/local/include/nlohmann/json.hpp || {
 
         # Building json library
-        mkdir -p ~/code && \
-        cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+        cd "$BUILD_ROOT" && \
         git clone https://github.com/nlohmann/json.git && \
         cd json && \
         mkdir -p build && \
@@ -110,15 +112,15 @@ test -f /usr/local/include/nlohmann/json.hpp || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf ~/code
+        rm -rf "$BUILD_ROOT"
 }
 
 #Pybind11
 test -d /usr/local/include/pybind11 || {
 
         # Building yaml-cpp library
-        mkdir -p ~/code && \
-        cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+        cd "$BUILD_ROOT" && \
         git clone https://github.com/pybind/pybind11.git && \
         cd pybind11 && \
         mkdir -p build && \
@@ -129,7 +131,7 @@ test -d /usr/local/include/pybind11 || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf ~/code
+        rm -rf "$BUILD_ROOT"
 }
 
 # ChemicalFun library
@@ -137,8 +139,8 @@ test -d /usr/local/include/pybind11 || {
 test -f /usr/local/lib/libChemicalFun.$EXTN || {
 
         # Building thermofun library
-        mkdir -p ~/code && \
-        cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+        cd "$BUILD_ROOT" && \
         git clone https://bitbucket.org/gems4/chemicalfun.git -b $BRANCH_TFUN  && \
         cd chemicalfun && \
         mkdir -p build && \
@@ -149,7 +151,7 @@ test -f /usr/local/lib/libChemicalFun.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf ~/code
+        rm -rf "$BUILD_ROOT"
 }
 
 
@@ -158,8 +160,8 @@ test -f /usr/local/lib/libChemicalFun.$EXTN || {
 test -f /usr/local/lib/libThermoFun.$EXTN || {
 
         # Building thermofun library
-        mkdir -p ~/code && \
-        cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+        cd "$BUILD_ROOT" && \
         git clone https://bitbucket.org/gems4/thermofun.git -b $BRANCH_TFUN && \
         cd thermofun && \
         mkdir -p build && \
@@ -170,7 +172,7 @@ test -f /usr/local/lib/libThermoFun.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf ~/code
+        rm -rf "$BUILD_ROOT"
 }
 
 
@@ -179,8 +181,8 @@ test -f /usr/local/lib/libThermoFun.$EXTN || {
 test -f /usr/local/lib/libGEMS3K.$EXTN || {
 
         # Building thermofun library
-        mkdir -p ~/code && \
-        cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+        cd "$BUILD_ROOT" && \
         git clone https://github.com/gemshub/GEMS3K -b $BRANCH_GEMS3K && \
         cd GEMS3K && \
         mkdir -p build && \
@@ -191,7 +193,7 @@ test -f /usr/local/lib/libGEMS3K.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf ~/code
+        rm -rf "$BUILD_ROOT"
 }
 
 fi

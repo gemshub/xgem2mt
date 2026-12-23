@@ -1,4 +1,6 @@
 #!/bin/bash
+# The sources are built in a new temporary folder, which is deleted after each step
+BUILD_ROOT=$(mktemp -d) || exit 1
 
 if [ "$(uname)" == "Darwin" ]; then
     EXTN=dylib
@@ -16,8 +18,8 @@ fi
 test -f ${CONDA_PREFIX}/lib/libGEM2MT.$EXTN || {
 
         # Building GEMS3k library
-        mkdir -p ~/code && \
-        cd ~/code && \
+        mkdir -p "$BUILD_ROOT" && \
+        cd "$BUILD_ROOT" && \
         git clone https://github.com/sdmytrievs/GEMS3K.git -b change_gem2mt && \
         cd GEMS3K && \
         mkdir -p build && \
@@ -28,6 +30,6 @@ test -f ${CONDA_PREFIX}/lib/libGEM2MT.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf ~/code
+        rm -rf "$BUILD_ROOT"
 }
 
