@@ -23,9 +23,8 @@ requirements:
     - setuptools  # [win or osx]
     - wheel  # [win or osx]
   host:
-    - gems3k * optima*
-    - optima * optima*  # the static GEMS3K on Windows links Optima
-    - thermofun >=0.7.1
+    - gems3k >=5.4.6  # with the Optima solver built in
+    - thermofun >=2.1.1,<3
     - chemicalfun
     - eigen >=3.4.0
     - spdlog
@@ -37,9 +36,10 @@ requirements:
     - wheel
     - numpy
   run:
-    # xgem2mt links the shared GEMS3K library (static on Windows); the gems3k package of this release is required.
-    - {{ pin_compatible('gems3k', exact=True) }}
-    - thermofun >=0.7.1
+    # xgem2mt links the shared GEMS3K library (static on Windows). Its classes can change in each GEMS3K
+    # version, so xgem2mt needs the version that it was built with.
+    - {{ pin_compatible('gems3k', min_pin='x.x.x', max_pin='x.x.x') }}
+    - thermofun >=2.1.1,<3
     - python
     - numpy
 
@@ -52,4 +52,4 @@ test:
 about:
   home: https://github.com/gemshub/xgem2mt
   license: LGPL-3.0-or-later
-  summary: xGEM2MT reactive mass transport with GEMS3K (GEMS3K develop_optima branch) - TEST BUILD.
+  summary: xGEM2MT reactive mass transport with GEMS3K.

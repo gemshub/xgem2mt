@@ -107,11 +107,11 @@ conda activate xgem2mt
 ```
 
 The `stable` channel has the releases; 1.0.5 and later have the node setup functions, `print(task)` and the
-Quick start above. The `prerelease` channel has the newest test build. For the examples, add the xGEMS channel
-for `Material`:
+Quick start above. The `prerelease` channel has the newest test build. For the examples, also install
+xGEMS (from conda-forge) for `Material`:
 
 ```bash
-conda create -n xgem2mt -c https://gemshub.github.io/xgem2mt/stable -c https://gemshub.github.io/xgems/prerelease -c conda-forge python=3.12 xgem2mt xgems jupyter matplotlib pandas
+conda create -n xgem2mt -c https://gemshub.github.io/xgem2mt/stable -c conda-forge python=3.12 xgem2mt xgems jupyter matplotlib pandas
 ```
 
 For the test build, write `.../xgem2mt/prerelease` instead of `.../xgem2mt/stable`. To update later, see

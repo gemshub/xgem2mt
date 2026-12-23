@@ -785,6 +785,8 @@ public:
         std::string first_message;
     };
     GemFailures gem_failures;
+    /// Nodes without water that have had their warning in this run
+    std::set<long int> dry_nodes;
 
 
     // Use phase groups definitions

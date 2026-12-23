@@ -16,6 +16,7 @@
 //-------------------------------------------------------------------
 //
 
+#include <set>
 #include <vector>
 #include <algorithm>
 #include <cmath>
@@ -485,6 +486,25 @@ void TGEM2MT::MassTransAdvecStep( bool CompMode )
     for( ii = 2; ii< mtp->nC-1; ii++) // node iteration, -1 the right boundary is open ....
     {
         mtp->qc = ii;
+        // A node without water has no solution to move: the concentrations below divide by its water amount.
+        // Its amounts are kept for this step (otherwise every element would be set to the minimum amount).
+        {
+            const double water = node1_xDC( ii, CH->nDCinPH[0]-1 );
+            // the limit follows the size of the node, so that a small node with water is transported
+            double total = 0.;
+            for( ic = 0; ic < CH->nICb-1; ic++ )
+                total += node1_bIC( ii, ic );
+            if( !( water > 1e-9*total ) )
+            {
+                if( dry_nodes.insert( ii ).second )   // one warning per node and run
+                    gems_logger->warn( "Transport, node {} step {}: the node has no water ({:g} mol); it keeps its amounts for this step. "
+                                       "The mass balance with its neighbour nodes is not exact while the node is dry",
+                                       ii, mtp->ct, water );
+                else
+                    gems_logger->debug( "Transport, node {} step {}: no water ({:g} mol), amounts kept", ii, mtp->ct, water );
+                continue;
+            }
+        }
         // dispersion number of this node: D dt/dx^2
         const double dn = DispersionCoef( ii ) * mtp->dTau/(mtp->dx*mtp->dx);
         if( CompMode == true )
