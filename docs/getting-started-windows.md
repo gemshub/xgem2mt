@@ -25,13 +25,13 @@ conda --version
 
 ## 2. Create the environment
 
-xGEM2MT is not yet on conda-forge. The packages come from two channels of the gemshub project.
-The xGEM2MT channel `stable` has the releases (1.0.5 and later have the node setup functions in this guide);
+xGEM2MT is not yet on conda-forge. Its packages come from a channel of the gemshub project;
+xGEMS and GEMS3K come from conda-forge. The xGEM2MT channel `stable` has the releases (1.0.5 and later have the node setup functions in this guide);
 the channel `prerelease` has the newest test build. The commands below use `prerelease`; for the releases,
 write `.../xgem2mt/stable` instead of `.../xgem2mt/prerelease`.
 
 ```bat
-conda create -n xgem2mt -c https://gemshub.github.io/xgem2mt/prerelease -c https://gemshub.github.io/xgems/prerelease -c conda-forge python=3.12 xgem2mt xgems jupyter matplotlib pandas
+conda create -n xgem2mt -c https://gemshub.github.io/xgem2mt/prerelease -c conda-forge python=3.12 xgem2mt xgems jupyter matplotlib pandas
 conda activate xgem2mt
 ```
 
@@ -117,7 +117,7 @@ Close the notebooks, then update the program:
 ```bat
 conda activate xgem2mt
 conda clean --index-cache
-conda update -c https://gemshub.github.io/xgem2mt/prerelease -c https://gemshub.github.io/xgems/prerelease -c conda-forge xgem2mt xgems
+conda update -c https://gemshub.github.io/xgem2mt/prerelease -c conda-forge xgem2mt xgems
 conda list xgem2mt
 ```
 
@@ -131,7 +131,7 @@ install it again (this also changes to the other channel, if you give the other 
 
 ```bat
 conda remove xgem2mt
-conda install -c https://gemshub.github.io/xgem2mt/prerelease -c https://gemshub.github.io/xgems/prerelease -c conda-forge xgem2mt
+conda install -c https://gemshub.github.io/xgem2mt/prerelease -c conda-forge xgem2mt
 ```
 
 Then update the examples:
@@ -157,7 +157,7 @@ Open the notebooks again. In a notebook that was open during the update, select 
 | `PackagesNotFoundError` | Check the channel URLs for typing errors. Open one in a browser: it must show a folder list, not an error. |
 | `ImportError: DLL load failed` | Run `conda activate xgem2mt` first. Install the Microsoft Visual C++ Redistributable (<https://aka.ms/vs/17/release/vc_redist.x64.exe>) and try again. |
 | Antivirus stops `python.exe` or removes a `.dll` | Add the Miniforge folder to the exclusions. |
-| `import xgems` and `import xgem2mt` abort with "logger ... already exists" | The installed GEMS3K is too old. Run `conda update -c https://gemshub.github.io/xgem2mt/prerelease -c https://gemshub.github.io/xgems/prerelease -c conda-forge xgem2mt xgems`. |
+| `import xgems` and `import xgem2mt` abort with "logger ... already exists" | The installed GEMS3K is too old. Run `conda update -c https://gemshub.github.io/xgem2mt/prerelease -c conda-forge xgem2mt xgems`. |
 | "DBR_DAT fileopen error" | A path is wrong, or a file of the `-dat.lst` is missing from the folder. The details are in `xGEM2MT.log`. |
 | The notebook cannot find `demos/...` or the `CalciteColumn` folder | Start Jupyter from the folder of the notebook, or give the full path. |
 | Many error lines in `ipmlog.txt` but `0 failed` after the run | The GEM solver tried again and then succeeded. This is normal. Only the message after the run counts. |

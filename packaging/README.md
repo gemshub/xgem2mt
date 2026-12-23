@@ -1,7 +1,7 @@
 # Prerelease packages
 
 The workflow `.github/workflows/prerelease.yml` builds conda packages of xgem2mt.
-It also builds Optima and GEMS3K from their development branches.
+GEMS3K, with the Optima solver built in, comes from conda-forge.
 
 ## Channels
 
@@ -36,9 +36,7 @@ conda create -n xgem2mt -c https://gemshub.github.io/xgem2mt/prerelease -c conda
 
 | Folder | Package |
 |---|---|
-| `conda/optima` | Optima, static library. It is linked into GEMS3K and released with it, because the GEMS3K CMake targets need it to build against GEMS3K. |
-| `conda/gems3k` | GEMS3K with the Optima solver. It is released, because xgem2mt uses the shared GEMS3K library (Linux, macOS). On Windows the Python module contains a static copy of GEMS3K. |
 | `conda/xgem2mt` | xgem2mt and its Python module, one package for each Python version. |
 
-The source branches of Optima and GEMS3K are set at the top of the workflow. Each run takes the head
-commit of each branch once, and all platforms build that commit; the release notes list both commits.
+The recipe sets the lowest GEMS3K version. A package of xgem2mt needs the GEMS3K version that it was built
+with: after a new GEMS3K release, run the workflow again.
