@@ -1,5 +1,5 @@
 # The path where cmake config files are installed
-set(XGEM2MT_INSTALL_CONFIGDIR ${CMAKE_INSTALL_LIBDIR}/cmake/ChemicalFun)
+set(XGEM2MT_INSTALL_CONFIGDIR ${CMAKE_INSTALL_LIBDIR}/cmake/xGEM2MT)
 
 install(EXPORT xGEM2MTTargets
     FILE xGEM2MTTargets.cmake
