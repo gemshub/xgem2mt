@@ -10,9 +10,9 @@ add_library(XGEM2MT_OBJECT OBJECT ${HPP_FILES} ${CPP_FILES})
 # Compile with the spdlog usage requirements (SPDLOG_COMPILED_LIB, SPDLOG_SHARED_LIB, ...).
 # Without them MSVC emits its own copies of the spdlog::logger functions, which then clash
 # with the ones imported from spdlog.dll when the Python module is linked (LNK2005).
-#if(TARGET spdlog::spdlog)
-#    target_link_libraries(XGEM2MT_OBJECT PUBLIC spdlog::spdlog)
-#endif()
+if(TARGET spdlog::spdlog)
+    target_link_libraries(XGEM2MT_OBJECT PUBLIC spdlog::spdlog)
+endif()
 
 # Check if a shared library is to be built
 if(XGEM2MT_BUILD_SHARED_LIBS)

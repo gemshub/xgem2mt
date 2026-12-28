@@ -17,11 +17,6 @@ INCLUDEPATH += $$XGEM2MT_H
 #DEFINES += USE_NLOHMANNJSON
 #DEFINES += OVERFLOW_EXCEPT  #compile with nan inf exceptions
 
-!win32 {
-  INCLUDEPATH   += "/usr/local/include/eigen3"
-  DEPENDPATH   += "/usr/local/include/eigen3"
-}
-
 #GEMS3K_CPP = ../../GEMS3K/GEMS3K
 #GEMS3K_H   = $$GEMS3K_CPP
 #DEPENDPATH += $$GEMS3K_H

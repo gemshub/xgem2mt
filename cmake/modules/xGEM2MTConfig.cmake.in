@@ -9,8 +9,5 @@ if(NOT TARGET xGEM2MT::xGEM2MT)
     include("@PACKAGE_XGEM2MT_INSTALL_CONFIGDIR@/xGEM2MTTargets.cmake")
 endif()
 
-include(CMakeFindDependencyMacro)
-find_dependency(GEMS3K CONFIG)
-
 # Recommended check at the end of a cmake config file.
 check_required_components(xGEM2MT)
