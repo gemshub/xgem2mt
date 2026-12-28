@@ -35,7 +35,7 @@ test -f ${CONDA_PREFIX}/libChemicalFun.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf "$BUILD_ROOT/src"
+        #rm -rf "$BUILD_ROOT/src"
 }
 
 
@@ -56,7 +56,7 @@ test -f ${CONDA_PREFIX}/lib/libThermoFun.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf "$BUILD_ROOT/src"
+        #rm -rf "$BUILD_ROOT/src"
 }
 
 
@@ -77,6 +77,6 @@ test -f ${CONDA_PREFIX}/lib/libGEMS3K.$EXTN || {
 
         # Removing generated build files
         cd ~ && \
-        rm -rf "$BUILD_ROOT/src"
+        #rm -rf "$BUILD_ROOT/src"
 }
 
