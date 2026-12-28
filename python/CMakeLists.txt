@@ -14,10 +14,10 @@ install(CODE
     execute_process(
         COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:PyxGEM2MT>
                 ${CMAKE_CURRENT_BINARY_DIR}/src/xgem2mt/$<TARGET_FILE_NAME:PyxGEM2MT>
-      )
+    )
 
    execute_process(
-        COMMAND ${Python3_EXECUTABLE} -m pip install ${CMAKE_CURRENT_BINARY_DIR} -vv
+        COMMAND ${Python3_EXECUTABLE} -m pip install --break-system-packages ${CMAKE_CURRENT_BINARY_DIR}
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 "
 )

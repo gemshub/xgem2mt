@@ -13,15 +13,13 @@ dependencies:
   - ninja
   - python>=3.10
   - pip
-  - setuptools
-  - wheel
   - pytest
   - pybind11
+  - eigen>=3.4.0
   - nlohmann_json
   - numpy
-  - eigen>=3.4.0
   - spdlog
-  - gems3k>=5.4.6  # with the Optima solver built in
-  - thermofun>=2.1.1,<3
-  - chemicalfun
+  #- gems3k>=5.4.6  # with the Optima solver built in
+  #- thermofun>=2.1.1,<3
+  #- chemicalfun
 

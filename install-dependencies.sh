@@ -41,7 +41,7 @@ test -d /usr/local/include/spdlog || {
         # Building spdlog library
         mkdir -p "$BUILD_ROOT/src" && \
                 cd "$BUILD_ROOT/src" && \
-                git clone https://github.com/gabime/spdlog -b v1.11.0  && \
+                git clone https://github.com/gabime/spdlog  && \
                 cd spdlog/include && \
                 sudo cp -r spdlog /usr/local/include
 
@@ -58,7 +58,7 @@ test -f /usr/local/share/eigen3/cmake/Eigen3Config.cmake || {
         # Building eigen library
         mkdir -p "$BUILD_ROOT/src" && \
                 cd "$BUILD_ROOT/src" && \
-                git clone https://gitlab.com/libeigen/eigen.git -b 3.4.0 && \
+                git clone https://gitlab.com/libeigen/eigen.git && \
                 cd eigen && \
                 mkdir -p build && \
                 cd build && \
@@ -69,6 +69,25 @@ test -f /usr/local/share/eigen3/cmake/Eigen3Config.cmake || {
         # Removing generated build files
         cd ~ && \
                  rm -rf "$BUILD_ROOT/src"
+}
+
+#Pybind11
+test -d /usr/local/include/pybind11 || {
+
+        # Building yaml-cpp library
+        mkdir -p "$BUILD_ROOT/src" && \
+        cd "$BUILD_ROOT/src" && \
+        git clone https://github.com/pybind/pybind11.git && \
+        cd pybind11 && \
+        mkdir -p build && \
+        cd build && \
+        cmake .. -DPYBIND11_TEST=OFF && \
+        make && \
+        sudo make install
+
+        # Removing generated build files
+        cd ~ && \
+        rm -rf "$BUILD_ROOT/src"
 }
 
 if [ "$USING_THERMOFUN_MODE" == "NO_THERMOFUN" ];
@@ -116,25 +135,6 @@ test -f /usr/local/include/nlohmann/json.hpp || {
         rm -rf "$BUILD_ROOT/src"
 }
 
-#Pybind11
-test -d /usr/local/include/pybind11 || {
-
-        # Building yaml-cpp library
-        mkdir -p "$BUILD_ROOT/src" && \
-        cd "$BUILD_ROOT/src" && \
-        git clone https://github.com/pybind/pybind11.git && \
-        cd pybind11 && \
-        mkdir -p build && \
-        cd build && \
-        cmake .. -DPYBIND11_TEST=OFF && \
-        make && \
-        sudo make install
-
-        # Removing generated build files
-        cd ~ && \
-        rm -rf "$BUILD_ROOT/src"
-}
-
 # ChemicalFun library
 # if no ChemicalFun installed in /usr/local/lib/ (/usr/local/include/ChemicalFun)
 test -f /usr/local/lib/libChemicalFun.$EXTN || {
@@ -142,7 +142,7 @@ test -f /usr/local/lib/libChemicalFun.$EXTN || {
         # Building thermofun library
         mkdir -p "$BUILD_ROOT/src" && \
         cd "$BUILD_ROOT/src" && \
-        git clone https://bitbucket.org/gems4/chemicalfun.git -b $BRANCH_TFUN  && \
+        git clone https://github.com/thermohub/chemicalfun.git -b $BRANCH_TFUN  && \
         cd chemicalfun && \
         mkdir -p build && \
         cd build && \
@@ -163,11 +163,11 @@ test -f /usr/local/lib/libThermoFun.$EXTN || {
         # Building thermofun library
         mkdir -p "$BUILD_ROOT/src" && \
         cd "$BUILD_ROOT/src" && \
-        git clone https://bitbucket.org/gems4/thermofun.git -b $BRANCH_TFUN && \
+        git clone https://github.com/thermohub/thermofun.git -b $BRANCH_TFUN && \
         cd thermofun && \
         mkdir -p build && \
         cd build && \
-        cmake .. -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_BUILD_TYPE=Release && \
+        cmake .. -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_BUILD_TYPE=$BUILD_TYPE && \
         make -j $threads && \
         sudo make install
 
