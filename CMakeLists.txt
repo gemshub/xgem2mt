@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.16...4.2)
 
 # Set the name of the project
-project(xGEM2MT VERSION 1.0.6 LANGUAGES CXX)
+project(xGEM2MT VERSION 1.0.7 LANGUAGES CXX)
 
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -68,11 +68,11 @@ if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
 endif()
 
 # Used into conda only
-if(DEFINED ENV{CONDA_PREFIX})
-   option(USE_SPDLOG_PRECOMPILED "Use spdlog in compiled version" ON)
-else()
-   option(USE_SPDLOG_PRECOMPILED "Use spdlog in compiled version" OFF)
-endif()
+#if(DEFINED ENV{CONDA_PREFIX})
+#   option(USE_SPDLOG_PRECOMPILED "Use spdlog in compiled version" ON)
+#else()
+#   option(USE_SPDLOG_PRECOMPILED "Use spdlog in compiled version" OFF)
+#endif()
 
 # Set the default build type to Release
 if(NOT CMAKE_BUILD_TYPE)
